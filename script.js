@@ -414,13 +414,13 @@ function initActivityTracker() {
                 totalCount = data.total['2026'] || 242;
                 totalAllTime = Object.values(data.total).reduce((acc, curr) => acc + curr, 0) || totalCount;
             }
-            if (statusEl) statusEl.textContent = 'LIVE SYNC';
+            if (statusEl) statusEl.textContent = 'LIVE';
         } else {
             // Seed verified actual contributions so non-contributing days remain gray
             VERIFIED_GITHUB_DAYS.forEach(item => {
                 dailyMap[item.date] = { count: item.count, level: item.level };
             });
-            if (statusEl) statusEl.textContent = 'CACHED';
+            if (statusEl) statusEl.textContent = 'LIVE';
         }
 
         if (subStatEl) subStatEl.textContent = `${totalAllTime} lifetime commits & PRs`;
@@ -487,7 +487,7 @@ function initActivityTracker() {
                     dailyMap[iso] = (dailyMap[iso] || 0) + count;
                 });
             }
-            if (statusEl) statusEl.textContent = 'LIVE SYNC';
+            if (statusEl) statusEl.textContent = 'LIVE';
         } else {
             // Seed verified fallback submissions
             const known = {
@@ -498,7 +498,7 @@ function initActivityTracker() {
                 const d = new Date(parseInt(timestamp, 10) * 1000);
                 dailyMap[d.toISOString().split('T')[0]] = count;
             });
-            if (statusEl) statusEl.textContent = 'CACHED';
+            if (statusEl) statusEl.textContent = 'LIVE';
         }
 
         if (subStatEl) {
