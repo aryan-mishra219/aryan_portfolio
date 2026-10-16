@@ -555,6 +555,621 @@ img { display: block; max-width: 100%; height: auto; }
 }
 
 /* =============================================================
+   DEVELOPER ACTIVITY DASHBOARD
+============================================================= */
+.activity-section {
+    padding: clamp(80px, 10vw, 140px) 0;
+    border-top: 1px solid var(--border);
+    position: relative;
+}
+
+.activity-header {
+    padding: 0 clamp(24px, 5vw, 72px);
+    margin-bottom: clamp(40px, 5vw, 64px);
+}
+
+.activity-header-meta {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 16px;
+    flex-wrap: wrap;
+}
+
+.activity-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-family: var(--font-body);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: #39d353;
+    padding: 5px 12px;
+    background: rgba(57, 211, 83, 0.08);
+    border: 1px solid rgba(57, 211, 83, 0.25);
+    border-radius: 999px;
+}
+
+.pulse-indicator {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #39d353;
+    box-shadow: 0 0 10px #39d353;
+    animation: pulseDot 2s infinite ease-in-out;
+}
+
+.activity-eyebrow {
+    font-family: var(--font-body);
+    font-size: 12px;
+    font-weight: 400;
+    letter-spacing: 0.08em;
+    color: var(--text-muted);
+    text-transform: uppercase;
+}
+
+.activity-title {
+    font-family: var(--font-display);
+    font-size: clamp(36px, 6vw, 72px);
+    font-weight: 900;
+    text-transform: uppercase;
+    letter-spacing: -0.03em;
+    line-height: 1;
+    margin-bottom: 16px;
+}
+
+.activity-desc {
+    font-family: var(--font-body);
+    font-size: clamp(13px, 1.3vw, 15px);
+    font-weight: 300;
+    color: var(--text-muted);
+    max-width: 580px;
+    line-height: 1.7;
+}
+
+/* Activity Cards Grid */
+.activity-grid {
+    padding: 0 clamp(24px, 5vw, 72px);
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: clamp(24px, 3vw, 40px);
+}
+
+@media (max-width: 1100px) {
+    .activity-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+.activity-card {
+    background: rgba(18, 18, 18, 0.7);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: clamp(24px, 3.5vw, 36px);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    transition: border-color 0.4s var(--ease-out), transform 0.4s var(--ease-out), box-shadow 0.4s var(--ease-out);
+    position: relative;
+    overflow: hidden;
+}
+
+.activity-card::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at 85% 15%, rgba(57, 211, 83, 0.04), transparent 60%);
+    pointer-events: none;
+    transition: opacity 0.4s;
+}
+
+#card-leetcode::before {
+    background: radial-gradient(circle at 85% 15%, rgba(255, 161, 22, 0.04), transparent 60%);
+}
+
+.activity-card:hover {
+    border-color: rgba(250, 249, 246, 0.2);
+    transform: translateY(-3px);
+    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.45);
+}
+
+/* Card Header */
+.activity-card-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 24px;
+    padding-bottom: 18px;
+    border-bottom: 1px solid var(--border);
+}
+
+.activity-platform {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.platform-icon-wrap {
+    width: 44px;
+    height: 44px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.github-icon-wrap {
+    color: #FAF9F6;
+}
+
+.leetcode-icon-wrap {
+    color: #FFA116;
+}
+
+.platform-meta {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.platform-name {
+    font-family: var(--font-display);
+    font-size: 17px;
+    font-weight: 700;
+    color: var(--text);
+    letter-spacing: -0.01em;
+}
+
+.platform-handle {
+    font-family: var(--font-body);
+    font-size: 12px;
+    color: var(--text-muted);
+    text-decoration: none;
+    transition: color 0.2s;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.platform-handle:hover {
+    color: var(--accent);
+}
+
+.platform-handle .ext-arrow {
+    font-size: 11px;
+    opacity: 0.7;
+}
+
+.platform-status {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    font-family: var(--font-body);
+    font-size: 11px;
+    letter-spacing: 0.06em;
+    font-weight: 500;
+    color: var(--text-muted);
+    padding: 4px 10px;
+    background: rgba(255, 255, 255, 0.03);
+    border-radius: 20px;
+    border: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.live-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #39d353;
+    box-shadow: 0 0 8px #39d353;
+    animation: pulseDot 2s infinite ease-in-out;
+}
+
+.live-dot.leetcode-dot {
+    background: #FFA116;
+    box-shadow: 0 0 8px #FFA116;
+}
+
+/* =============================================================
+   3D ROTATABLE / ROLLING ODOMETER COUNTER
+============================================================= */
+.odometer-container {
+    margin: 8px 0 24px 0;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.odometer-content {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.odometer-wheel-row {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+}
+
+/* Each Digit Housing */
+.odometer-digit {
+    position: relative;
+    width: clamp(28px, 3.4vw, 42px);
+    height: clamp(52px, 5.8vw, 70px);
+    background: #0d0e12;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 6px;
+    overflow: hidden;
+    box-shadow: 
+        inset 0 12px 14px -6px rgba(0, 0, 0, 0.95),
+        inset 0 -12px 14px -6px rgba(0, 0, 0, 0.95),
+        0 4px 12px rgba(0, 0, 0, 0.4);
+}
+
+/* Metallic reflection hairline highlight & shadow vignette */
+.odometer-digit::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        to bottom,
+        rgba(0, 0, 0, 0.85) 0%,
+        rgba(0, 0, 0, 0.15) 26%,
+        rgba(255, 255, 255, 0.06) 50%,
+        rgba(0, 0, 0, 0.15) 74%,
+        rgba(0, 0, 0, 0.85) 100%
+    );
+    pointer-events: none;
+    z-index: 5;
+    border-radius: 5px;
+}
+
+/* Rolling Reel Ribbon */
+.odometer-reel {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    transform: translateY(0);
+    transition: transform 2.2s cubic-bezier(0.16, 1, 0.3, 1);
+    will-change: transform;
+}
+
+/* Individual Numbers inside the Reel */
+.odometer-num {
+    height: clamp(52px, 5.8vw, 70px);
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--font-display);
+    font-size: clamp(32px, 4vw, 48px);
+    font-weight: 900;
+    color: var(--text);
+    line-height: 1;
+    user-select: none;
+    flex-shrink: 0;
+    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.7);
+}
+
+.odometer-plus {
+    font-family: var(--font-display);
+    font-size: clamp(26px, 3vw, 36px);
+    font-weight: 700;
+    color: var(--accent);
+    margin-left: 4px;
+    line-height: 1;
+}
+
+.odometer-label-group {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.odometer-label {
+    font-family: var(--font-body);
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--text-muted);
+    letter-spacing: 0.02em;
+}
+
+.odometer-sub {
+    font-family: var(--font-body);
+    font-size: 12px;
+    font-weight: 400;
+    color: rgba(250, 249, 246, 0.6);
+}
+
+.leetcode-breakdown {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.lc-pill {
+    font-family: var(--font-body);
+    font-size: 11px;
+    font-weight: 600;
+    padding: 2px 8px;
+    border-radius: 4px;
+    letter-spacing: 0.02em;
+}
+
+.lc-pill.lc-easy {
+    background: rgba(0, 184, 163, 0.12);
+    color: #00b8a3;
+    border: 1px solid rgba(0, 184, 163, 0.25);
+}
+
+.lc-pill.lc-med {
+    background: rgba(255, 192, 30, 0.12);
+    color: #ffc01e;
+    border: 1px solid rgba(255, 192, 30, 0.25);
+}
+
+.lc-pill.lc-hard {
+    background: rgba(239, 71, 67, 0.12);
+    color: #ef4743;
+    border: 1px solid rgba(239, 71, 67, 0.25);
+}
+
+/* =============================================================
+   52-WEEK ACTIVITY GRAPH SVG & LAYOUT
+============================================================= */
+.graph-viewport-wrap {
+    width: 100%;
+    overflow-x: auto;
+    overflow-y: hidden;
+    padding: 18px 20px 14px 20px;
+    margin-top: 16px;
+    background: #0d1117;
+    border: 1px solid #30363d;
+    border-radius: 8px;
+    scrollbar-width: thin;
+    scrollbar-color: rgba(255, 255, 255, 0.15) transparent;
+}
+
+.graph-viewport-wrap::-webkit-scrollbar {
+    height: 6px;
+}
+
+.graph-viewport-wrap::-webkit-scrollbar-track {
+    background: rgba(255, 255, 255, 0.02);
+    border-radius: 3px;
+}
+
+.graph-viewport-wrap::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.12);
+    border-radius: 3px;
+}
+
+.graph-viewport-wrap::-webkit-scrollbar-thumb:hover {
+    background: rgba(255, 255, 255, 0.25);
+}
+
+.graph-scroll-container {
+    min-width: 720px;
+    position: relative;
+}
+
+.activity-svg {
+    width: 100%;
+    height: auto;
+    display: block;
+    overflow: visible;
+}
+
+/* Graph Labels (GitHub style secondary muted gray) */
+.graph-month-label {
+    font-family: var(--font-body);
+    font-size: 10px;
+    fill: #7d8590;
+    font-weight: 400;
+}
+
+.graph-day-label {
+    font-family: var(--font-body);
+    font-size: 9px;
+    fill: #7d8590;
+    font-weight: 400;
+}
+
+/* Graph Cells */
+.graph-cell {
+    cursor: pointer;
+    transition: transform 0.16s var(--ease-out), stroke 0.16s var(--ease-out);
+    transform-origin: center;
+    outline: none;
+    shape-rendering: geometricPrecision;
+}
+
+.graph-cell:hover {
+    stroke: #FAF9F6;
+    stroke-width: 1.5px;
+}
+
+#card-leetcode .graph-cell:hover {
+    stroke: #FAF9F6;
+    stroke-width: 1.5px;
+}
+
+/* Exact GitHub Contribution Color Hierarchy */
+/* Level 0: Non-contributing / Uncoloured Gray like GitHub */
+.graph-cell.level-0 {
+    fill: #161b22;
+    stroke: rgba(255, 255, 255, 0.05);
+    stroke-width: 1px;
+}
+
+/* Low activity */
+.graph-cell.level-1 {
+    fill: #0e4429;
+    stroke: rgba(255, 255, 255, 0.03);
+    stroke-width: 0.5px;
+}
+
+/* Medium-low activity */
+.graph-cell.level-2 {
+    fill: #006d32;
+    stroke: rgba(255, 255, 255, 0.03);
+    stroke-width: 0.5px;
+}
+
+/* Medium-high activity */
+.graph-cell.level-3 {
+    fill: #26a641;
+    stroke: rgba(255, 255, 255, 0.03);
+    stroke-width: 0.5px;
+}
+
+/* Peak activity */
+.graph-cell.level-4 {
+    fill: #39d353;
+    stroke: rgba(255, 255, 255, 0.03);
+    stroke-width: 0.5px;
+}
+
+/* Graph Footer & Legend */
+.graph-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 14px;
+    padding-top: 14px;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+    font-family: var(--font-body);
+    font-size: 11px;
+    color: #7d8590;
+}
+
+.graph-year-tag {
+    font-weight: 400;
+    letter-spacing: 0.02em;
+    color: #7d8590;
+}
+
+.graph-legend {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.legend-text {
+    font-size: 11px;
+    color: #7d8590;
+    padding: 0 4px;
+}
+
+.legend-cell {
+    width: 10px;
+    height: 10px;
+    border-radius: 2px;
+    display: inline-block;
+}
+
+.legend-cell.level-0 {
+    background: #161b22;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.legend-cell.level-1 { background: #0e4429; }
+.legend-cell.level-2 { background: #006d32; }
+.legend-cell.level-3 { background: #26a641; }
+.legend-cell.level-4 { background: #39d353; }
+
+/* Loading Skeleton */
+.graph-skeleton {
+    width: 100%;
+    height: 125px;
+    background: rgba(255, 255, 255, 0.02);
+    border-radius: 6px;
+    position: relative;
+    overflow: hidden;
+}
+
+.skeleton-shimmer {
+    position: absolute;
+    inset: 0;
+    transform: translateX(-100%);
+    background: linear-gradient(
+        90deg,
+        transparent 0%,
+        rgba(255, 255, 255, 0.04) 50%,
+        transparent 100%
+    );
+    animation: shimmer 1.8s infinite;
+}
+
+/* =============================================================
+   SHARED FLOATING TOOLTIP
+============================================================= */
+.activity-tooltip {
+    position: fixed;
+    z-index: 99999;
+    pointer-events: none;
+    padding: 8px 12px;
+    background: rgba(14, 16, 20, 0.96);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-radius: 6px;
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.7);
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    opacity: 0;
+    transform: translate(-50%, -125%);
+    transition: opacity 0.14s ease, transform 0.08s ease-out;
+    white-space: nowrap;
+}
+
+.activity-tooltip.visible {
+    opacity: 1;
+}
+
+.tooltip-count {
+    font-family: var(--font-body);
+    font-size: 12px;
+    font-weight: 600;
+    color: #FAF9F6;
+}
+
+.tooltip-date {
+    font-family: var(--font-body);
+    font-size: 10.5px;
+    font-weight: 400;
+    color: rgba(250, 249, 246, 0.5);
+}
+
+/* Keyframe Animations */
+@keyframes pulseDot {
+    0%, 100% {
+        opacity: 1;
+        transform: scale(1);
+    }
+    50% {
+        opacity: 0.45;
+        transform: scale(0.85);
+    }
+}
+
+@keyframes shimmer {
+    100% {
+        transform: translateX(100%);
+    }
+}
+
+/* =============================================================
    MANIFESTO
 ============================================================= */
 #manifesto {
