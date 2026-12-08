@@ -1,0 +1,13 @@
+{
+  "name": "portfolio-aryan",
+  "version": "1.0.0",
+  "description": "Aryan Mishra — Full Stack Developer & AI Engineer Portfolio",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "keywords": ["portfolio", "full-stack", "ai-engineer", "chatbot", "groq"],
+  "author": "Aryan Mishra",
+  "license": "MIT"
+}

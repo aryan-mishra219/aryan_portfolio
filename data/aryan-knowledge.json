@@ -1,0 +1,136 @@
+{
+  "basics": {
+    "name": "Aryan Mishra",
+    "preferredName": "Aryan",
+    "role": "Full Stack Developer & Applied AI Engineer",
+    "pronouns": "he/him",
+    "age": 19,
+    "birthDate": "2007-09-06",
+    "location": "Delhi, India",
+    "relocation": "Open to relocation anywhere",
+    "languages": ["English (Fluent)", "Hindi (Fluent)"],
+    "currentStatus": "2nd-year Computer Science undergraduate student & tech content creator, actively looking for work"
+  },
+  "contact": {
+    "email": "aryanmishraofficial551@gmail.com",
+    "linkedin": "https://www.linkedin.com/in/aryanmishra-dev/",
+    "github": "https://github.com/aryan-mishra219",
+    "instagram": "https://www.instagram.com/fixitwitharyan/",
+    "whatsapp": "https://wa.me/917011873251",
+    "phone": "+91 7011873251",
+    "resume": "https://drive.google.com/file/d/1SiIjG0nGffKnrjI7UFUsKd_NWsdMMsCb/view?usp=drive_link"
+  },
+  "summary": "Second-year Computer Science undergraduate passionate about Full Stack Development and Applied AI. Independently built and deployed production-grade applications using React, FastAPI, and LLM APIs (Groq). Projects span real-time analytics, AI-powered financial tools, and interactive web platforms, demonstrating end-to-end ownership from backend architecture to frontend user experience. Recognized in Google's The Big Code 2026. Founder of FixItWithAryan with 300K+ viewers.",
+  "career": {
+    "lookingFor": ["Internships", "Full-time Roles", "Freelance / Contract Opportunities"],
+    "focusAreas": ["Software Engineering", "Full Stack Development", "Applied AI / ML Engineering"],
+    "availability": "Immediate joiner (no notice period)",
+    "expectedCompensation": "7-10 LPA (flexible and open to discussion depending on role and company)",
+    "workModes": ["Remote", "Hybrid", "On-site"],
+    "dreamCompanies": "Open to any high-caliber engineering team, especially leading product companies and top-tier tech firms (FAANG/MAANG-tier).",
+    "freelancePolicy": "Open to discussing freelance and contract projects. Prospective clients should reach out directly via email."
+  },
+  "education": [
+    {
+      "degree": "B.Tech in Computer Science & Engineering",
+      "institution": "Guru Tegh Bahadur Institute of Technology (GTBIT), affiliated with Guru Gobind Singh Indraprastha University (GGSIPU)",
+      "location": "New Delhi, India",
+      "duration": "Aug 2025 - Jun 2029",
+      "currentYear": "2nd Year"
+    },
+    {
+      "degree": "Senior Secondary (Science Stream)",
+      "institution": "Balvantray Mehta Vidya Bhawan, ASMA",
+      "duration": "Aug 2013 - Jun 2025"
+    }
+  ],
+  "experience": [
+    {
+      "role": "Founder & Technical Content Creator",
+      "company": "FIXITWITHARYAN",
+      "period": "Sep 2025 - Present",
+      "type": "Tech Education Platform",
+      "highlights": [
+        "Founded and grew a tech education platform focused on software development, AI workflows, and electronics.",
+        "Creates structured tutorials and project demos enabling developers to replicate real-world coding and hardware projects.",
+        "Produces technical deep-dives explaining AI agents, automation pipelines, and modern web systems.",
+        "Built a community reaching over 300,000+ viewers across platforms.",
+        "Social handle: @fixitwitharyan on Instagram."
+      ]
+    }
+  ],
+  "projects": [
+    {
+      "name": "VenueIQ",
+      "category": "Real-time Systems / Cloud",
+      "techStack": ["React 19", "FastAPI", "Firebase", "Google Cloud Platform (GCP)"],
+      "github": "https://github.com/aryan-mishra219/Venueiq",
+      "highlights": [
+        "Real-time crowd monitoring platform with live zone-density visualization and optimistic UI updates powered by Firestore listeners.",
+        "Virtual queuing system featuring automated email alerts and end-to-end queue lifecycle management.",
+        "Serverless deployment on Google Cloud Run utilizing GCP Secret Manager for zero-secret architecture and cloud logging.",
+        "95%+ test coverage achieved through a mock-first integration testing strategy with complete CI/CD database isolation."
+      ]
+    },
+    {
+      "name": "Finance Advisor: AI-Powered Debt Repayment Planner",
+      "category": "AI / FinTech",
+      "techStack": ["Django", "Python", "Groq LLM API", "HTML/CSS"],
+      "github": "https://github.com/aryan-mishra219/allforone",
+      "highlights": [
+        "Financial management dashboard implementing a Hybrid Debt Strategy (Snowball + Avalanche) with high-precision Decimal arithmetic.",
+        "Integrated a Groq-powered LLM AI coach delivering personalized financial strategies and automated debt lifecycle coaching.",
+        "Dynamic month-by-month repayment scheduler with automated archiving of satisfied debt obligations."
+      ]
+    },
+    {
+      "name": "VirtuLab: Virtual Experiment Platform",
+      "category": "EdTech Platform",
+      "techStack": ["Python", "HTML", "CSS"],
+      "github": "https://github.com/aryan-mishra219/VirtuLab",
+      "highlights": [
+        "Web-based simulation platform allowing students to conduct laboratory science experiments virtually.",
+        "Modular Python backend coupled with interactive, accessible HTML/CSS experiment interfaces.",
+        "Guided step-by-step interactive simulations for practical learning."
+      ]
+    }
+  ],
+  "achievements": [
+    "1st Prize — Prompt-a-thon at AMD Slingshot Campus Days (organized by Google × AMD).",
+    "74th Rank Nationwide — Promptsmyth by Hack2Skill × Google for Developers (prompt engineering and generative AI workflows).",
+    "Top 15 Finish — Google's The Big Code 2026, competitive programming challenge testing advanced DSA.",
+    "Founded technical education brand FIXITWITHARYAN, scaling to 300K+ monthly audience."
+  ],
+  "skills": {
+    "languages": ["Python", "JavaScript", "HTML5", "CSS3"],
+    "frontend": ["React", "React 19", "Vanilla JavaScript", "Responsive Design"],
+    "backend": ["FastAPI", "Django", "RESTful API Architecture"],
+    "cloudAndDatabase": ["Firebase / Firestore", "Google Cloud Platform (Cloud Run, Secret Manager)", "Cloud Logging"],
+    "coreCS": ["Data Structures & Algorithms (DSA)", "Object-Oriented Programming (OOP)"],
+    "developerTools": ["Git", "GitHub", "CI/CD Pipelines", "VS Code"],
+    "aiAndMachineLearning": ["Groq LLM APIs", "Prompt Engineering", "Generative AI Workflows", "AI Agents & Automation"]
+  },
+  "honestGapsNotice": "If a user asks about technologies not listed above (such as Java, C++, C#, Ruby, AWS, Kubernetes, etc.), clarify that it is not part of Aryan's active listed skillset and invite them to discuss specific project requirements directly with Aryan.",
+  "sampleQA": [
+    {
+      "q": "Is Aryan open to relocation?",
+      "a": "Yes! Aryan is based in Delhi but is fully open to relocating, and he is equally comfortable with remote, hybrid, or on-site roles."
+    },
+    {
+      "q": "What is his notice period?",
+      "a": "None. Aryan can join immediately."
+    },
+    {
+      "q": "What is his expected salary?",
+      "a": "Around 7–10 LPA, flexible and open to discussion depending on the role, team, and company."
+    },
+    {
+      "q": "Has he worked at any company?",
+      "a": "Aryan is a 2nd-year undergraduate, so his primary experience comes from building and scaling his tech education brand FixItWithAryan (300K+ viewers), alongside independently architecting production-grade software like VenueIQ and Finance Advisor."
+    },
+    {
+      "q": "Does he know Java?",
+      "a": "Java isn't part of Aryan's listed core skillset—he specializes in Python, JavaScript, React, FastAPI, and Django. For specific tech requirements, feel free to reach out to him directly."
+    }
+  ]
+}

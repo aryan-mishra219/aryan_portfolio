@@ -81,6 +81,89 @@ function animateNav() {
         ease: 'power3.out',
         delay: 0.2
     });
+    initNavLiquidPill();
+}
+
+/* --- GLIDING LIQUID GLASS PILL FOR NAV ISLAND --- */
+function initNavLiquidPill() {
+    const navLinks = document.querySelector('.nav-links');
+    const pill = navLinks ? navLinks.querySelector('.nav-liquid-pill') : null;
+    if (!navLinks || !pill) return;
+
+    const links = Array.from(navLinks.querySelectorAll('a'));
+    if (!links.length) return;
+
+    let activeLink = links.find(l => l.classList.contains('active')) || links[0];
+    let isManualClick = false;
+    let clickTimer = null;
+
+    function movePill(target, instant = false) {
+        if (!target) return;
+        activeLink = target;
+
+        if (instant) pill.style.transition = 'none';
+        pill.style.transform = `translate3d(${target.offsetLeft}px, ${target.offsetTop}px, 0)`;
+        pill.style.width = `${target.offsetWidth}px`;
+        pill.style.height = `${target.offsetHeight}px`;
+        pill.style.opacity = '1';
+
+        if (instant) {
+            void pill.offsetHeight;
+            pill.style.transition = '';
+        }
+
+        links.forEach(l => l.classList.toggle('active', l === target));
+    }
+
+    links.forEach(link => {
+        link.addEventListener('click', () => {
+            isManualClick = true;
+            clearTimeout(clickTimer);
+            clickTimer = setTimeout(() => { isManualClick = false; }, 900);
+            movePill(link, false);
+        });
+    });
+
+    const currentHash = window.location.hash;
+    if (currentHash) {
+        const matched = links.find(l => l.getAttribute('href') === currentHash);
+        if (matched) activeLink = matched;
+    }
+
+    requestAnimationFrame(() => movePill(activeLink, true));
+    window.addEventListener('load', () => movePill(activeLink, true));
+    if (document.fonts && document.fonts.ready) {
+        document.fonts.ready.then(() => movePill(activeLink, true));
+    }
+
+    let resizeTimer;
+    window.addEventListener('resize', () => {
+        clearTimeout(resizeTimer);
+        resizeTimer = setTimeout(() => movePill(activeLink, true), 60);
+    });
+
+    const sectionMap = [
+        { id: 'hero', link: links[0] },
+        { id: 'about', link: links.find(l => l.getAttribute('href') === '#about') },
+        { id: 'work', link: links.find(l => l.getAttribute('href') === '#work') },
+        { id: 'activity', link: links.find(l => l.getAttribute('href') === '#activity') },
+        { id: 'footer', link: links.find(l => l.getAttribute('href') === '#footer') }
+    ].filter(item => item.link);
+
+    window.addEventListener('scroll', () => {
+        if (isManualClick) return;
+        const scrollY = window.scrollY;
+        let current = sectionMap[0]?.link;
+        for (const item of sectionMap) {
+            const sec = document.getElementById(item.id);
+            if (sec && scrollY >= sec.offsetTop - 200) {
+                current = item.link;
+            }
+        }
+        if (current && current !== activeLink) {
+            movePill(current, false);
+        }
+    }, { passive: true });
 }
 
 /* --- HERO HEADLINE --- */
